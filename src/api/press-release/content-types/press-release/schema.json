@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "press_releases",
+  "info": {
+    "singularName": "press-release",
+    "pluralName": "press-releases",
+    "displayName": "press-release"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Title": {
+      "type": "string",
+      "required": true
+    },
+    "Summary": {
+      "type": "richtext"
+    },
+    "Category": {
+      "type": "enumeration",
+      "enum": [
+        "\"Corporate News\",",
+        " \"Financial\", ",
+        "\"Partnership\",",
+        " \"Operations\",",
+        " \"Milestone\""
+      ]
+    },
+    "releaseDate": {
+      "type": "datetime"
+    },
+    "pdfFile": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "Slug": {
+      "type": "uid",
+      "targetField": "Title"
+    },
+    "Featured": {
+      "type": "boolean"
+    }
+  }
+}
