@@ -1,0 +1,47 @@
+{
+  "kind": "collectionType",
+  "collectionName": "sec_filings",
+  "info": {
+    "singularName": "sec-filing",
+    "pluralName": "sec-filings",
+    "displayName": "sec-filing"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "filingType": {
+      "type": "enumeration",
+      "enum": [
+        "FORM_10K, FORM_10Q, FORM_8K, FORM_S1"
+      ]
+    },
+    "description": {
+      "type": "text"
+    },
+    "filingDate": {
+      "type": "date"
+    },
+    "pdfFile": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title"
+    },
+    "featured": {
+      "type": "boolean"
+    }
+  }
+}

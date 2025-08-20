@@ -452,6 +452,42 @@ export interface ApiPressReleasePressRelease
   };
 }
 
+export interface ApiSecFilingSecFiling extends Struct.CollectionTypeSchema {
+  collectionName: 'sec_filings';
+  info: {
+    displayName: 'sec-filing';
+    pluralName: 'sec-filings';
+    singularName: 'sec-filing';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    featured: Schema.Attribute.Boolean;
+    filingDate: Schema.Attribute.Date;
+    filingType: Schema.Attribute.Enumeration<
+      ['FORM_10K, FORM_10Q, FORM_8K, FORM_S1']
+    >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::sec-filing.sec-filing'
+    > &
+      Schema.Attribute.Private;
+    pdfFile: Schema.Attribute.Media<'images' | 'files' | 'videos' | 'audios'>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'title'>;
+    title: Schema.Attribute.String;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface PluginContentReleasesRelease
   extends Struct.CollectionTypeSchema {
   collectionName: 'strapi_releases';
@@ -963,6 +999,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::contact-submissions.contact-submissions': ApiContactSubmissionsContactSubmissions;
       'api::press-release.press-release': ApiPressReleasePressRelease;
+      'api::sec-filing.sec-filing': ApiSecFilingSecFiling;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
