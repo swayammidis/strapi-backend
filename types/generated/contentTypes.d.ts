@@ -470,7 +470,7 @@ export interface ApiSecFilingSecFiling extends Struct.CollectionTypeSchema {
     featured: Schema.Attribute.Boolean;
     filingDate: Schema.Attribute.Date;
     filingType: Schema.Attribute.Enumeration<
-      ['FORM_10K, FORM_10Q, FORM_8K, FORM_S1']
+      ['FORM_10K, ', 'FORM_10Q, ', 'FORM_8K, ', 'FORM_S1']
     >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<

@@ -17,7 +17,10 @@
     "filingType": {
       "type": "enumeration",
       "enum": [
-        "FORM_10K, FORM_10Q, FORM_8K, FORM_S1"
+        "FORM_10K, ",
+        "FORM_10Q, ",
+        "FORM_8K, ",
+        "FORM_S1"
       ]
     },
     "description": {
